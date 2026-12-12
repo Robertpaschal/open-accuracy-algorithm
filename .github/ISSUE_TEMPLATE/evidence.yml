@@ -1,0 +1,28 @@
+name: Evidence or calculation review
+description: Propose an original record or report an error with a reproducible example
+title: "[Evidence] "
+body:
+  - type: markdown
+    attributes:
+      value: "This is public. Use public references and synthetic examples only. Never upload a ledger export, private draft or article."
+  - type: textarea
+    id: scope
+    attributes:
+      label: What should be checked?
+      description: Give the version, location, reference date, units and exact scope.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public original source or relevant code link
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected result and reasoning
+      description: Identify the page, row or calculation. Explain the discrepancy and uncertainty.
+    validations:
+      required: true
