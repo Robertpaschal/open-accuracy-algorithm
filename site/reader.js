@@ -41,7 +41,7 @@ function draw() {
     list.append(card);
   }
   if(!rows.length) list.textContent = tab==="saved" && !saved.length ? "Save reports to read them later." :
-    "No matching headlines. This does not establish whether the claim is true.";
+    "No match in these recent headlines. Try fewer words. Missing coverage tells us nothing about whether the claim is true.";
 }
 function compare() {
   const row = catalog?.records[el("area").selectedIndex];
