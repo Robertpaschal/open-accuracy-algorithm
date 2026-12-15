@@ -1,0 +1,38 @@
+name: Publish reader
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['site/**', 'catalog.py', 'open_accuracy_algorithm/primary.py', '.github/workflows/reader.yml']
+  schedule:
+    - cron: '19 */6 * * *'
+concurrency:
+  group: reader
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 catalog.py
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: site
+  publish:
+    needs: catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
