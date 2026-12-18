@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['site/**', 'catalog.py', 'open_accuracy_algorithm/primary.py', '.github/workflows/reader.yml']
+    paths: ['site/**', 'catalog.py', 'reader.py', 'open_accuracy_algorithm/primary.py', '.github/workflows/reader.yml']
   schedule:
     - cron: '19 */6 * * *'
 concurrency:
@@ -19,7 +19,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_reader.py
       - run: python3 catalog.py
+      - run: python3 reader.py
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: site

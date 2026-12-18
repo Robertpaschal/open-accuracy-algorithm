@@ -43,3 +43,9 @@ Supply your own authorized export matching the algorithm version. No real articl
 ## Contribute
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) to propose evidence, challenge a calculation or add a regression test. Run the tests with `python -m pip install '.[dev]'` and `python -m pytest`. The [MIT license](LICENSE) covers the code. Refer to the original publishers for source material.
+
+## Seeker reader index
+
+The iPhone reader uses `v2/catalog.json`. Each refresh combines publisher RSS headlines with the previous successful edition, retaining up to 350 links dated within 90 days. A missing report does not disprove a claim. Newsroom rankings are separate.
+
+For reader recommendations, open an issue with the title `[Useful] ` followed by the exact indexed report URL. Add a thumbs-up to an existing thread to recommend it. Only public reports belong here. Do not post private text. The next scheduled build inspects the most recent 500 open issues. It ignores pull requests and locked threads, keeps the highest thumbs-up count per URL (oldest thread wins a tie), and never sums duplicates. Only the thread number and count are published alongside the report. Reactions can be manipulated and measure perceived usefulness only. They never affect factual assessments. Close an abusive thread to remove it at the next refresh.
